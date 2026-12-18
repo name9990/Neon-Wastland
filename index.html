@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#070b12" />
+    <meta name="description" content="NEON WASTELAND — аркада на выживание в неоновом постапокалиптическом городе." />
+    <title>NEON WASTELAND // Survival Protocol</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="game-shell">
+      <canvas id="gameCanvas" aria-label="Игровое поле Neon Wasteland"></canvas>
+      <div class="screen-fx" aria-hidden="true"></div>
+
+      <section id="hud" class="hud is-hidden" aria-label="Информация об игре">
+        <div class="hud-vitals hud-panel">
+          <div class="hud-eyebrow"><span class="status-dot"></span> ROOK // ОНЛАЙН <span id="levelLabel">УР. 01</span></div>
+          <div class="bar-row">
+            <span class="bar-label">HP</span>
+            <div class="meter health-meter"><div id="healthFill" class="meter-fill"></div></div>
+            <span id="healthText" class="bar-value">120</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label shield-label">SH</span>
+            <div class="meter shield-meter"><div id="shieldFill" class="meter-fill"></div></div>
+            <span id="shieldText" class="bar-value">60</span>
+          </div>
+          <div class="xp-row"><span>XP</span><div class="xp-meter"><div id="xpFill"></div></div><span id="xpText">0 / 10</span></div>
+        </div>
+
+        <div class="mission-clock">
+          <div class="hud-eyebrow">ПРОДЕРЖИСЬ</div>
+          <div id="timer" class="timer">03:00</div>
+          <div class="wave-line"><span id="waveLabel">ВОЛНА 01</span><i></i><span id="threatLabel">ТРЕВОЖНО</span></div>
+          <div class="mission-progress"><div id="missionProgress"></div></div>
+        </div>
+
+        <div class="hud-score hud-panel">
+          <div><span class="score-label">УНИЧТОЖЕНО</span><strong id="killCount">000</strong></div>
+          <div><span class="score-label">ЛОМ</span><strong id="scrapCount" class="scrap">000</strong></div>
+        </div>
+      </section>
+
+      <div class="top-actions">
+        <button id="audioBtn" class="icon-btn" aria-label="Выключить звук" title="Звук">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5-1.5a6 6 0 010 9M19 5a10 10 0 010 14"/></svg>
+        </button>
+        <button id="pauseBtn" class="icon-btn is-hidden" aria-label="Пауза" title="Пауза (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+      </div>
+
+      <div id="waveBanner" class="wave-banner is-hidden" aria-live="polite">
+        <span id="waveBannerTop">СЕКТОР 01</span>
+        <strong id="waveBannerMain">ВОЛНА НАЧАЛАСЬ</strong>
+        <span id="waveBannerSub">ДВИЖЕНИЕ ВРАГОВ ОБНАРУЖЕНО</span>
+      </div>
+
+      <div id="toast" class="toast is-hidden" aria-live="polite"></div>
+
+      <section id="loadout" class="loadout is-hidden" aria-label="Снаряжение">
+        <div class="weapon-icon" aria-hidden="true"><span></span><i></i></div>
+        <div><span class="hud-eyebrow">ОСНОВНОЕ ОРУЖИЕ</span><strong>AR-9 <em>ПУЛЬС</em></strong><small><span class="infinity">∞</span> БЕЗ КОНЦА ПАТРОНОВ</small></div>
+      </section>
+
+      <section id="abilities" class="abilities is-hidden" aria-label="Способности">
+        <button id="dashBtn" class="ability-btn" aria-label="Рывок, пробел">
+          <span class="ability-key">SPACE</span><span class="ability-icon dash-icon">»</span><span class="ability-name">РЫВОК</span><span id="dashCooldown" class="cooldown-text"></span><i id="dashCooldownFill" class="cooldown-fill"></i>
+        </button>
+        <button id="empBtn" class="ability-btn emp-btn" aria-label="EMP удар, Q">
+          <span class="ability-key">Q</span><span class="ability-icon">⌁</span><span class="ability-name">EMP</span><span id="empCooldown" class="cooldown-text"></span><i id="empCooldownFill" class="cooldown-fill"></i>
+        </button>
+      </section>
+
+      <canvas id="minimap" class="minimap is-hidden" width="180" height="180" aria-label="Миникарта"></canvas>
+      <div id="hint" class="hint is-hidden"><span class="status-dot"></span> АВТОАТАКА АКТИВНА <i></i> ЦЕЛЬ ВЫБИРАЕТСЯ АВТОМАТИЧЕСКИ</div>
+
+      <section id="menu" class="screen menu-screen">
+        <div class="menu-topline">
+          <div class="brand-mark"><span class="brand-glyph">N//W</span><span>SURVIVAL PROTOCOL<br /><b>BUILD 2077.12</b></span></div>
+          <div class="system-status"><span class="status-dot"></span> СЕТЬ НАРУШЕНА <span>//</span> 88.4%</div>
+        </div>
+        <div class="menu-layout">
+          <div class="hero-copy">
+            <div class="eyebrow"><span>01</span> ГОРОД ПАЛ. ТВОЙ ШАНС ЕЩЁ ЕСТЬ.</div>
+            <h1>NEON<br /><span>WASTELAND</span></h1>
+            <p class="hero-description">Ты — последний связной сектора.<br />Удержи район. Собирай лом. Стань сильнее.</p>
+            <button id="startBtn" class="primary-btn"><span>НАЧАТЬ ЗАБЕГ</span><b>↗</b></button>
+            <div class="quick-controls">
+              <div><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>ДВИЖЕНИЕ</span></div>
+              <div><span class="mouse-icon"></span><span>ПРИЦЕЛ</span></div>
+              <div><kbd>SPACE</kbd><span>РЫВОК</span></div>
+              <div><kbd>Q</kbd><span>EMP</span></div>
+            </div>
+          </div>
+          <aside class="briefing-card">
+            <div class="card-corner">МИССИЯ // 001</div>
+            <div class="briefing-visual" aria-hidden="true">
+              <div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-sweep"></div>
+              <span class="radar-player">◆</span><span class="radar-enemy enemy-a">•</span><span class="radar-enemy enemy-b">•</span><span class="radar-enemy enemy-c">•</span>
+              <span class="visual-label">СЕКТОР 07<br /><b>НЕОНОВЫЙ ПРОМЗОН</b></span>
+            </div>
+            <h2>Город уже мёртв.<br /><span>Ты ещё нет.</span></h2>
+            <p>Волны машин приближаются к последнему безопасному узлу. Твой пульс — единственная связь с выжившими.</p>
+            <div class="mission-stats">
+              <div><strong>03:00</strong><span>ВРЕМЯ</span></div>
+              <div><strong>∞</strong><span>ВРАГОВ</span></div>
+              <div><strong>01</strong><span>ШАНС</span></div>
+            </div>
+            <div class="loadout-line"><span>АРСЕНАЛ</span><strong>AR-9 PULSE RIFLE <i>MK.II</i></strong></div>
+          </aside>
+        </div>
+        <footer class="menu-footer"><span>АВТОАТАКА · ПРОКАЧКА · БЕСКОНЕЧНЫЕ ВОЛНЫ</span><span>СЛУШАЙ ШАГИ. НЕ ОСТАНАВЛИВАЙСЯ.</span></footer>
+      </section>
+
+      <section id="levelUpScreen" class="screen modal-screen is-hidden">
+        <div class="modal-heading"><span class="eyebrow">NEURAL LINK // УРОВЕНЬ <b id="newLevel">02</b></span><h2>ВЫБЕРИ АПГРЕЙД</h2><p>Система адаптируется к твоему стилю выживания.</p></div>
+        <div id="upgradeCards" class="upgrade-cards"></div>
+        <div class="modal-footnote">НАЖМИ <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> ИЛИ ВЫБЕРИ КАРТОЧКУ</div>
+      </section>
+
+      <section id="pauseScreen" class="screen modal-screen is-hidden">
+        <div class="result-card pause-card">
+          <span class="eyebrow">СИСТЕМА ПРИОСТАНОВЛЕНА</span><h2>ПАУЗА</h2><p>Город подождёт. Но ненадолго.</p>
+          <button id="resumeBtn" class="primary-btn"><span>ПРОДОЛЖИТЬ</span><b>↗</b></button>
+          <button id="quitBtn" class="text-btn">ЗАВЕРШИТЬ ЗАБЕГ</button>
+        </div>
+      </section>
+
+      <section id="endScreen" class="screen modal-screen is-hidden">
+        <div class="result-card">
+          <span id="endEyebrow" class="eyebrow">СВЯЗЬ ПОТЕРЯНА</span>
+          <h2 id="endTitle">ТЫ ПАЛ</h2>
+          <p id="endDescription">Сектор поглотил ещё один сигнал.</p>
+          <div class="result-stats">
+            <div><strong id="endTime">00:00</strong><span>ВЫЖИЛ</span></div>
+            <div><strong id="endKills">0</strong><span>ЦЕЛЕЙ</span></div>
+            <div><strong id="endLevel">1</strong><span>УРОВЕНЬ</span></div>
+            <div><strong id="endScrap">0</strong><span>ЛОМ</span></div>
+          </div>
+          <div id="newRecord" class="new-record is-hidden">◆ НОВЫЙ РЕКОРД СЕКТОРА</div>
+          <button id="restartBtn" class="primary-btn"><span>ЕЩЁ ОДИН ЗАБЕГ</span><b>↻</b></button>
+          <button id="menuBtn" class="text-btn">ВЕРНУТЬСЯ В МЕНЮ</button>
+        </div>
+      </section>
+
+      <section id="touchControls" class="touch-controls is-hidden" aria-label="Сенсорное управление">
+        <div id="joystick" class="joystick"><div class="joystick-cross"></div><div id="stickKnob" class="stick-knob"></div></div>
+        <div class="touch-actions"><button id="touchDash">РЫВОК</button><button id="touchEmp">EMP</button></div>
+      </section>
+    </main>
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>
