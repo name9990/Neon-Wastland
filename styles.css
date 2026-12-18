@@ -56,6 +56,8 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 #threatLabel { color: #78919e; }
 .mission-progress { width: 160px; height: 2px; margin: 8px auto 0; background: rgba(255,255,255,.09); }
 #missionProgress { height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--cyan)); }
+.combo-label { margin-top: 7px; color: var(--yellow); font: 700 10px "Courier New", monospace; letter-spacing: 1.5px; text-shadow: 0 0 10px rgba(247,231,106,.45); }
+.combo-label.overdrive { color: var(--pink); text-shadow: 0 0 12px rgba(255,61,129,.65); animation: statusPulse .35s infinite; }
 
 .hud-score { justify-self: end; display: flex; width: 220px; padding: 13px 15px; gap: 25px; }
 .hud-score > div { display: flex; flex-direction: column; }
