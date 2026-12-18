@@ -21,6 +21,7 @@ let width = window.innerWidth;
 let height = window.innerHeight;
 let dpr = 1;
 let state = 'menu';
+let gameMode = 'tactical';
 let player;
 let camera = { x: WORLD_SIZE / 2, y: WORLD_SIZE / 2, shake: 0 };
 let buildings = [];
@@ -34,7 +35,7 @@ let effects = [];
 let run;
 let upgradeLevels = {};
 let keys = new Set();
-let mouse = { x: width / 2, y: height / 2, active: false };
+let mouse = { x: width / 2, y: height / 2, active: false, down: false };
 let touchMove = { x: 0, y: 0, active: false };
 let lastFrame = performance.now();
 let bannerToken = 0;
@@ -238,12 +239,17 @@ function createPlayer() {
     dashCooldown: 0, dashMax: 2.2, dashTime: 0, dashX: 0, dashY: -1,
     empCooldown: 0, empMax: 12, invuln: 0, noDamageTime: 10,
     level: 1, xp: 0, xpNext: 10, pendingLevels: 0, lifesteal: 0,
+    magazineSize: 12, magazine: 12, reserveAmmo: 60, reloadTime: 1.35,
+    reloading: false, reloadTimer: 0,
     target: null,
   };
 }
 
-function resetRun() {
+function resetRun(mode = gameMode) {
+  gameMode = mode === 'arena' ? 'arena' : 'tactical';
   player = createPlayer();
+  if (gameMode === 'tactical') player.shield = 0;
+  mouse.down = false;
   enemies = [];
   bullets = [];
   enemyBullets = [];
@@ -256,8 +262,11 @@ function resetRun() {
   camera = { x: player.x, y: player.y, shake: 0 };
   damageFlash = 0;
   run = {
-    time: 0, kills: 0, scrap: 0, spawnTimer: 0.45, nextBoss: 45, nextSurge: 18, wave: 1,
-    combo: 0, comboTimer: 0, bestCombo: 0, overdrive: 0,
+    mode: gameMode, time: 0, kills: 0, scrap: 0, spawnTimer: 0.45,
+    nextBoss: 45, nextSurge: 18, wave: 1, combo: 0, comboTimer: 0,
+    bestCombo: 0, overdrive: 0, spawned: 0,
+    maxEnemies: gameMode === 'tactical' ? 8 : 180, targetKills: 8,
+    extractionActive: false, extractionX: player.x, extractionY: player.y,
   };
 }
 
@@ -270,17 +279,32 @@ function hideModals() {
   ['levelUpScreen', 'pauseScreen', 'endScreen'].forEach((id) => $(id).classList.add('is-hidden'));
 }
 
-function startGame() {
+function startGame(mode = 'tactical') {
   sound.init();
-  resetRun();
+  const selectedMode = mode === 'arena' ? 'arena' : 'tactical';
+  resetRun(selectedMode);
   hideModals();
   $('toast').classList.add('is-hidden');
   $('menu').classList.add('is-hidden');
   setGameplayUI(true);
+  const tactical = gameMode === 'tactical';
+  $('abilities').classList.toggle('is-hidden', tactical);
+  $('shieldRow').classList.toggle('is-hidden', tactical);
+  $('xpRow').classList.toggle('is-hidden', tactical);
+  $('missionHeading').textContent = tactical ? 'ЗАЧИСТКА ЛОКАЦИИ' : 'ПРОДЕРЖИСЬ';
+  $('scrapLabel').textContent = tactical ? 'ЦЕЛИ' : 'ЛОМ';
+  $('touchControls').classList.toggle('is-hidden', tactical || !window.matchMedia('(pointer: coarse)').matches);
+  $('hint').innerHTML = tactical
+    ? '<span class="status-dot"></span> ЛКМ — ОГОНЬ <i></i> R — ПЕРЕЗАРЯДКА <i></i> E — ВЫХОД'
+    : '<span class="status-dot"></span> АВТОАТАКА АКТИВНА <i></i> ДЕРЖИ КОМБО ДЛЯ OVERDRIVE';
   state = 'playing';
   updateHUD();
   for (let i = 0; i < 6; i += 1) spawnEnemy('drone', 420 + i * 48);
-  showBanner('СЕКТОР 07 // ПРОМЗОНА', 'ВОЛНА НАЧАЛАСЬ', 'ДВИЖЕНИЕ ВРАГОВ ОБНАРУЖЕНО');
+  showBanner(
+    tactical ? 'ТАКТИЧЕСКИЙ MVP // ЛОКАЦИЯ 01' : 'СЕКТОР 07 // ПРОМЗОНА',
+    tactical ? 'ЗАЧИСТКА ЛОКАЦИИ' : 'ВОЛНА НАЧАЛАСЬ',
+    tactical ? 'ЛКМ — ОГОНЬ · R — ПЕРЕЗАРЯДКА' : 'ДВИЖЕНИЕ ВРАГОВ ОБНАРУЖЕНО',
+  );
   sound.start();
   lastFrame = performance.now();
 }
@@ -299,13 +323,14 @@ function togglePause() {
   if (state === 'playing') {
     state = 'paused';
     keys.clear();
+    mouse.down = false;
     touchMove.active = false;
     $('pauseScreen').classList.remove('is-hidden');
     $('touchControls').classList.add('is-hidden');
   } else if (state === 'paused') {
     state = 'playing';
     $('pauseScreen').classList.add('is-hidden');
-    $('touchControls').classList.remove('is-hidden');
+    $('touchControls').classList.toggle('is-hidden', gameMode === 'tactical' || !window.matchMedia('(pointer: coarse)').matches);
     lastFrame = performance.now();
   }
 }
@@ -314,6 +339,7 @@ function endRun(won) {
   if (state !== 'playing') return;
   state = won ? 'won' : 'gameover';
   keys.clear();
+  mouse.down = false;
   touchMove.active = false;
   $('touchControls').classList.add('is-hidden');
   $('pauseBtn').classList.add('is-hidden');
@@ -322,18 +348,38 @@ function endRun(won) {
   $('endDescription').textContent = won
     ? 'Последний сигнал ушёл в эфир. Город всё ещё молчит — но ты выжил.'
     : 'Сектор поглотил ещё один сигнал. Перезагрузись и попробуй снова.';
+  if (gameMode === 'tactical') {
+    $('endEyebrow').textContent = won ? 'MVP COMPLETE // ЛОКАЦИЯ ПРОЙДЕНА' : 'MVP FAILED // ПОПЫТКА ЗАВЕРШЕНА';
+    $('endTitle').textContent = won ? 'ВЫХОД ВЫПОЛНЕН' : 'ТЫ ПАЛ';
+    $('endDescription').textContent = won
+      ? 'Локация зачищена, точка выхода достигнута. Базовый вертикальный срез пройден.'
+      : 'Персонаж выбыл из строя. Перезапусти вертикальный срез и попробуй снова.';
+  }
   $('endTime').textContent = formatTime(run.time);
   $('endKills').textContent = run.kills;
   $('endLevel').textContent = player.level;
   $('endScrap').textContent = run.scrap;
+  if (gameMode === 'tactical') {
+    $('endTimeLabel').textContent = 'ВРЕМЯ';
+    $('endLevelLabel').textContent = 'ПАТРОНЫ';
+    $('endLevel').textContent = player.magazine + player.reserveAmmo;
+    $('endScrapLabel').textContent = 'СТАТУС';
+    $('endScrap').textContent = won ? 'PASS' : 'FAIL';
+  } else {
+    $('endTimeLabel').textContent = 'ВЫЖИЛ';
+    $('endLevelLabel').textContent = 'УРОВЕНЬ';
+    $('endScrapLabel').textContent = 'ЛОМ';
+  }
 
   let isRecord = false;
-  try {
-    const previous = Number(localStorage.getItem('neon-wastland-best') || 0);
-    isRecord = run.time > previous;
-    if (isRecord) localStorage.setItem('neon-wastland-best', String(run.time));
-  } catch (_) { /* Storage can be disabled without affecting gameplay. */ }
-  $('newRecord').classList.toggle('is-hidden', !isRecord);
+  if (gameMode !== 'tactical') {
+    try {
+      const previous = Number(localStorage.getItem('neon-wastland-best') || 0);
+      isRecord = run.time > previous;
+      if (isRecord) localStorage.setItem('neon-wastland-best', String(run.time));
+    } catch (_) { /* Storage can be disabled without affecting gameplay. */ }
+  }
+  $('newRecord').classList.toggle('is-hidden', gameMode === 'tactical' || !isRecord);
   $('endScreen').classList.remove('is-hidden');
   sound.end(won);
 }
@@ -417,6 +463,7 @@ function findSpawnPosition(distanceOverride = null) {
 
 function spawnEnemy(forcedType = null, forcedDistance = null) {
   if (enemies.length >= 180) return;
+  if (gameMode === 'tactical' && run && run.spawned >= run.maxEnemies) return;
   const position = findSpawnPosition(forcedDistance);
   const roll = Math.random();
   let type = forcedType;
@@ -443,6 +490,7 @@ function spawnEnemy(forcedType = null, forcedDistance = null) {
     hitFlash: 0, stun: 0, dead: false, phase: Math.random() * TAU,
   };
   enemies.push(enemy);
+  if (gameMode === 'tactical') run.spawned += 1;
 }
 
 function spawnBoss() {
@@ -517,7 +565,7 @@ function shootAt(target) {
 }
 
 function tryDash() {
-  if (state !== 'playing' || player.dashCooldown > 0 || player.dashTime > 0) return;
+  if (gameMode === 'tactical' || state !== 'playing' || player.dashCooldown > 0 || player.dashTime > 0) return;
   let dx = player.moveX;
   let dy = player.moveY;
   if (Math.hypot(dx, dy) < 0.1) {
@@ -536,7 +584,7 @@ function tryDash() {
 }
 
 function tryEMP() {
-  if (state !== 'playing' || player.empCooldown > 0) return;
+  if (gameMode === 'tactical' || state !== 'playing' || player.empCooldown > 0) return;
   player.empCooldown = player.empMax;
   const radius = 280;
   addRing(player.x, player.y, '#ff3d81', radius, 0.65, 5);
@@ -601,6 +649,13 @@ function killEnemy(enemy) {
   if (enemy.dead) return;
   enemy.dead = true;
   run.kills += 1;
+  if (gameMode === 'tactical') {
+    burst(enemy.x, enemy.y, enemy.color, 10, 150);
+    addRing(enemy.x, enemy.y, enemy.color, enemy.r * 2.5, 0.3, 2);
+    camera.shake = Math.max(camera.shake, 2);
+    if (run.kills >= run.targetKills) activateExtraction();
+    return;
+  }
   run.combo += 1;
   run.comboTimer = 2.8;
   run.bestCombo = Math.max(run.bestCombo, run.combo);
@@ -627,6 +682,7 @@ function killEnemy(enemy) {
 }
 
 function gainXP(amount) {
+  if (gameMode === 'tactical') return;
   player.xp += amount;
   while (player.xp >= player.xpNext) {
     player.xp -= player.xpNext;
@@ -703,14 +759,67 @@ function chooseUpgrade(id) {
   updateHUD();
 }
 
+function startReload() {
+  if (gameMode !== 'tactical' || state !== 'playing' || player.reloading) return;
+  if (player.magazine >= player.magazineSize || player.reserveAmmo <= 0) return;
+  player.reloading = true;
+  player.reloadTimer = player.reloadTime;
+  sound.tone(180, 0.12, 'square', 0.018, 120);
+}
+
+function finishReload() {
+  const needed = player.magazineSize - player.magazine;
+  const loaded = Math.min(needed, player.reserveAmmo);
+  player.magazine += loaded;
+  player.reserveAmmo -= loaded;
+  player.reloading = false;
+  player.reloadTimer = 0;
+  sound.tone(320, 0.08, 'sine', 0.02, 480);
+}
+
+function tryPlayerShoot(target) {
+  if (gameMode !== 'tactical' || state !== 'playing' || player.reloading) return;
+  if (player.magazine <= 0) {
+    startReload();
+    return;
+  }
+  player.magazine -= 1;
+  shootAt(target);
+  player.fireCooldown = 1 / player.fireRate;
+  if (player.magazine <= 0) startReload();
+}
+
+function activateExtraction() {
+  if (run.extractionActive) return;
+  run.extractionActive = true;
+  addRing(run.extractionX, run.extractionY, '#55f6ff', 90, 0.8, 4);
+  showBanner('EXTRACTION // ТОЧКА ВЫХОДА', 'ВОЗВРАТ К БЕЗОПАСНОЙ ЗОНЕ', 'E — ЗАВЕРШИТЬ МИССИЮ');
+  sound.level();
+}
+
+function tryExtraction() {
+  if (gameMode !== 'tactical' || state !== 'playing') return;
+  if (!run.extractionActive) {
+    showToast('СНАЧАЛА ЗАЧИСТИ ЛОКАЦИЮ');
+    return;
+  }
+  const dist = Math.hypot(player.x - run.extractionX, player.y - run.extractionY);
+  if (dist <= 75) endRun(true);
+  else showToast('ДОБЕРИСЬ ДО ТОЧКИ ВЫХОДА');
+}
+
 function updatePlayer(dt) {
   player.fireCooldown -= dt;
   player.dashCooldown = Math.max(0, player.dashCooldown - dt);
   player.empCooldown = Math.max(0, player.empCooldown - dt);
   player.invuln = Math.max(0, player.invuln - dt);
   player.noDamageTime += dt;
-  if (player.noDamageTime > 4 && player.shield < player.maxShield) {
+  if (gameMode !== 'tactical' && player.noDamageTime > 4 && player.shield < player.maxShield) {
     player.shield = Math.min(player.maxShield, player.shield + dt * 5);
+  }
+  if (gameMode === 'tactical' && player.reloading) {
+    player.reloadTimer -= dt;
+    if (player.reloadTimer <= 0) finishReload();
   }
   const overdriveActive = run.overdrive > 0;
   const moveSpeed = player.speed * (overdriveActive ? 1.15 : 1);
@@ -742,20 +851,37 @@ function updatePlayer(dt) {
 
   const mouseWorldX = camera.x + mouse.x - width / 2;
   const mouseWorldY = camera.y + mouse.y - height / 2;
-  player.target = findNearestEnemy(player.x, player.y, 740);
-  if (player.target) {
-    player.angle = Math.atan2(player.target.y - player.y, player.target.x - player.x);
-  } else if (mouse.active) {
-    player.angle = Math.atan2(mouseWorldY - player.y, mouseWorldX - player.x);
-  }
-
-  if (player.target && player.fireCooldown <= 0) {
-    shootAt(player.target);
-    player.fireCooldown = 1 / (player.fireRate * (overdriveActive ? 1.65 : 1));
+  if (gameMode === 'tactical') {
+    player.target = null;
+    if (mouse.active) player.angle = Math.atan2(mouseWorldY - player.y, mouseWorldX - player.x);
+    if (mouse.down && player.fireCooldown <= 0) {
+      tryPlayerShoot({ x: mouseWorldX, y: mouseWorldY });
+    }
+  } else {
+    player.target = findNearestEnemy(player.x, player.y, 740);
+    if (player.target) {
+      player.angle = Math.atan2(player.target.y - player.y, player.target.x - player.x);
+    } else if (mouse.active) {
+      player.angle = Math.atan2(mouseWorldY - player.y, mouseWorldX - player.x);
+    }
+    if (player.target && player.fireCooldown <= 0) {
+      shootAt(player.target);
+      player.fireCooldown = 1 / (player.fireRate * (overdriveActive ? 1.65 : 1));
+    }
   }
 }
 
 function updateSpawning(dt) {
+  if (gameMode === 'tactical') {
+    if (run.spawned < run.maxEnemies) {
+      run.spawnTimer -= dt;
+      if (run.spawnTimer <= 0) {
+        spawnEnemy('drone');
+        run.spawnTimer = 1.1;
+      }
+    }
+    return;
+  }
   const newWave = Math.min(9, Math.floor(run.time / 20) + 1);
   if (newWave !== run.wave) {
     run.wave = newWave;
@@ -1008,23 +1134,31 @@ function updateCamera(dt) {
 
 function updateHUD() {
   if (!player || !run) return;
+  const tactical = gameMode === 'tactical';
   $('healthFill').style.width = `${clamp((player.hp / player.maxHp) * 100, 0, 100)}%`;
   $('shieldFill').style.width = `${clamp((player.shield / player.maxShield) * 100, 0, 100)}%`;
   $('healthText').textContent = Math.ceil(player.hp);
   $('shieldText').textContent = Math.ceil(player.shield);
-  $('levelLabel').textContent = `УР. ${pad(player.level)}`;
+  $('levelLabel').textContent = tactical ? 'MVP' : `УР. ${pad(player.level)}`;
   $('xpFill').style.width = `${clamp((player.xp / player.xpNext) * 100, 0, 100)}%`;
   $('xpText').textContent = `${Math.floor(player.xp)} / ${player.xpNext}`;
-  $('timer').textContent = formatTime(RUN_DURATION - run.time);
-  $('waveLabel').textContent = `ВОЛНА ${pad(run.wave)}`;
-  $('threatLabel').textContent = run.time < 45 ? 'ТРЕВОЖНО' : run.time < 120 ? 'ВЫСОКО' : 'КРИТИЧНО';
-  $('missionProgress').style.width = `${clamp((run.time / RUN_DURATION) * 100, 0, 100)}%`;
+  $('timer').textContent = tactical ? formatTime(run.time) : formatTime(RUN_DURATION - run.time);
+  $('waveLabel').textContent = tactical ? `ЦЕЛИ ${Math.min(run.kills, run.targetKills)}/${run.targetKills}` : `ВОЛНА ${pad(run.wave)}`;
+  $('threatLabel').textContent = tactical
+    ? (run.extractionActive ? 'ВЫХОД ОТКРЫТ' : 'ЗАЧИСТКА')
+    : (run.time < 45 ? 'ТРЕВОЖНО' : run.time < 120 ? 'ВЫСОКО' : 'КРИТИЧНО');
+  $('missionProgress').style.width = tactical
+    ? `${clamp((run.kills / run.targetKills) * 100, 0, 100)}%`
+    : `${clamp((run.time / RUN_DURATION) * 100, 0, 100)}%`;
   const comboLabel = $('comboLabel');
-  comboLabel.classList.toggle('is-hidden', run.combo < 2 && run.overdrive <= 0);
-  comboLabel.classList.toggle('overdrive', run.overdrive > 0);
+  comboLabel.classList.toggle('is-hidden', tactical || (run.combo < 2 && run.overdrive <= 0));
+  comboLabel.classList.toggle('overdrive', !tactical && run.overdrive > 0);
   comboLabel.textContent = run.overdrive > 0 ? `OVERDRIVE ${run.overdrive.toFixed(1)}s` : `КОМБО ×${run.combo}`;
   $('killCount').textContent = pad(run.kills, 3);
-  $('scrapCount').textContent = pad(run.scrap, 3);
+  $('scrapCount').textContent = tactical ? String(Math.max(0, run.targetKills - run.kills)) : pad(run.scrap, 3);
+  $('weaponStatus').textContent = tactical
+    ? (player.reloading ? 'ПЕРЕЗАРЯДКА...' : `${player.magazine} / ${player.reserveAmmo} ПАТРОНОВ`)
+    : '∞ БЕЗ КОНЦА ПАТРОНОВ';
 
   const dashRatio = player.dashCooldown / player.dashMax;
   $('dashCooldown').textContent = player.dashCooldown > 0 ? Math.ceil(player.dashCooldown) : '';
@@ -1036,7 +1170,7 @@ function updateHUD() {
 
 function update(dt) {
   run.time += dt;
-  if (run.time >= RUN_DURATION) {
+  if (gameMode !== 'tactical' && run.time >= RUN_DURATION) {
     run.time = RUN_DURATION;
     updateHUD();
     endRun(true);
@@ -1436,11 +1570,53 @@ function drawMinimap() {
   }
   mapCtx.strokeStyle = 'rgba(85,246,255,0.25)';
   mapCtx.strokeRect((camera.x - width / 2) * scale, (camera.y - height / 2) * scale, width * scale, height * scale);
+  if (gameMode === 'tactical') {
+    mapCtx.strokeStyle = run.extractionActive ? '#55f6ff' : '#536d79';
+    mapCtx.lineWidth = 2;
+    mapCtx.beginPath();
+    mapCtx.arc(run.extractionX * scale, run.extractionY * scale, 4, 0, TAU);
+    mapCtx.stroke();
+  }
   mapCtx.fillStyle = '#55f6ff';
   mapCtx.shadowColor = '#55f6ff';
   mapCtx.shadowBlur = 6;
   mapCtx.beginPath(); mapCtx.arc(player.x * scale, player.y * scale, 3, 0, TAU); mapCtx.fill();
   mapCtx.shadowBlur = 0;
+}
+
+function drawExtraction() {
+  if (state === 'menu' || gameMode !== 'tactical' || !run) return;
+  const active = run.extractionActive;
+  const pulse = active ? Math.sin(run.time * 4) * 4 : 0;
+  const color = active ? '#55f6ff' : '#536d79';
+  ctx.save();
+  ctx.translate(run.extractionX, run.extractionY);
+  ctx.globalAlpha = active ? 0.95 : 0.42;
+  ctx.fillStyle = active ? 'rgba(85,246,255,0.07)' : 'rgba(83,109,121,0.04)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 58 + pulse, 0, TAU);
+  ctx.fill();
+  ctx.strokeStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = active ? 14 : 0;
+  ctx.lineWidth = active ? 3 : 1.5;
+  ctx.setLineDash([12, 9]);
+  ctx.beginPath();
+  ctx.arc(0, 0, 58 + pulse, 0, TAU);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(-15, 0); ctx.lineTo(15, 0);
+  ctx.moveTo(0, -15); ctx.lineTo(0, 15);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = color;
+  ctx.font = '700 11px "Courier New", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(active ? 'E // EXTRACTION' : 'EXTRACTION // LOCKED', 0, -76);
+  ctx.font = '700 9px "Courier New", monospace';
+  ctx.fillText(active ? 'ДОЙДИ ДО ЦЕНТРА' : 'ЗАЧИСТИ ЛОКАЦИЮ', 0, 82);
+  ctx.restore();
 }
 
 function render(now) {
@@ -1459,6 +1635,7 @@ function render(now) {
   ctx.translate(width / 2 - camera.x + shakeX, height / 2 - camera.y + shakeY);
   drawWorld();
   drawPickups();
+  drawExtraction();
   drawProjectiles();
   drawEnemies();
   drawPlayer();
@@ -1506,8 +1683,9 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-$('startBtn').addEventListener('click', startGame);
-$('restartBtn').addEventListener('click', startGame);
+$('startBtn').addEventListener('click', () => startGame('tactical'));
+$('arenaBtn').addEventListener('click', () => startGame('arena'));
+$('restartBtn').addEventListener('click', () => startGame(gameMode));
 $('resumeBtn').addEventListener('click', togglePause);
 $('pauseBtn').addEventListener('click', togglePause);
 $('quitBtn').addEventListener('click', returnToMenu);
@@ -1524,13 +1702,15 @@ window.addEventListener('keydown', (event) => {
   if (event.repeat) return;
   if (event.code === 'Space') tryDash();
   if (event.code === 'KeyQ') tryEMP();
+  if (event.code === 'KeyR') startReload();
+  if (event.code === 'KeyE') tryExtraction();
   if (event.code === 'Escape' || event.code === 'KeyP') togglePause();
   if (state === 'levelup' && ['Digit1', 'Digit2', 'Digit3'].includes(event.code)) {
     const card = $('upgradeCards').children[Number(event.code.slice(-1)) - 1];
     if (card) card.click();
   }
-  if (state === 'menu' && event.code === 'Enter') startGame();
-  if ((state === 'gameover' || state === 'won') && event.code === 'Enter') startGame();
+  if (state === 'menu' && event.code === 'Enter') startGame('tactical');
+  if ((state === 'gameover' || state === 'won') && event.code === 'Enter') startGame(gameMode);
 });
 window.addEventListener('keyup', (event) => keys.delete(event.code));
 window.addEventListener('blur', () => {
@@ -1547,7 +1727,15 @@ canvas.addEventListener('pointermove', (event) => {
   mouse.y = event.clientY;
   mouse.active = true;
 });
-canvas.addEventListener('pointerdown', () => sound.init());
+canvas.addEventListener('pointerdown', (event) => {
+  sound.init();
+  mouse.x = event.clientX;
+  mouse.y = event.clientY;
+  mouse.active = true;
+  if (event.button === 0) mouse.down = true;
+});
+window.addEventListener('pointerup', () => { mouse.down = false; });
+window.addEventListener('pointercancel', () => { mouse.down = false; });
 
 const joystick = $('joystick');
 const stickKnob = $('stickKnob');

@@ -198,6 +198,7 @@ kbd { display: inline-grid; place-items: center; min-width: 21px; height: 20px; 
 .result-card .primary-btn { width: 100%; }
 .text-btn { margin-top: 18px; border: 0; background: none; color: #66828e; cursor: pointer; font: 700 9px "Courier New", monospace; letter-spacing: 1px; }
 .text-btn:hover { color: var(--cyan); }
+.arena-btn { display: block; margin: 12px 0 0 4px; padding: 0; text-align: left; }
 .new-record { margin: -12px 0 20px; color: var(--yellow); font: 700 9px "Courier New", monospace; letter-spacing: 1px; }
 .pause-card { max-width: 400px; }
 .pause-card .primary-btn { margin-top: 28px; }
