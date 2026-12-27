@@ -58,6 +58,12 @@
     display: flex; align-items: center; justify-content: center;
   }
   .dl:hover { color: var(--accent); border-color: var(--accent); }
+  .dl-site {
+    width: auto; height: auto; padding: 6px 12px; font-size: 12.5px;
+    font-family: inherit; border-radius: 999px; cursor: pointer;
+    color: var(--text); white-space: nowrap; gap: 5px;
+  }
+  .dl-site:hover { color: #0c2b22; background: var(--accent); }
   .badge {
     font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: #2c3040;
     color: var(--muted); text-transform: uppercase; letter-spacing: .6px; flex: none;
@@ -88,7 +94,7 @@
     <input type="search" id="search" placeholder="Поиск по имени (mp5, footstep, explosion…)">
     <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
     <label class="vol">громкость <input type="range" id="volume" min="0" max="1" step="0.05" value="0.7"></label>
-    <a class="dl" style="width:auto;padding:6px 12px;font-size:12.5px;font-family:inherit" href="/surviv-sound-browser.zip" download title="Скачать весь сайт со всеми звуками">&#8681; Скачать сайт (ZIP)</a>
+    <a class="dl dl-site" href="/surviv-sound-browser.zip" title="Скачать весь сайт со всеми звуками">&#8681; Скачать сайт (ZIP)</a>
   </div>
 </header>
 <main id="list"></main>
