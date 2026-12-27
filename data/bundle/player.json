@@ -1,0 +1,29 @@
+{
+  "radius": 1,
+  "maxVisualRadius": 3.75,
+  "maxInteractionRad": 3.5,
+  "health": 100,
+  "reviveHealth": 24,
+  "boostBreakpoints": [
+    1,
+    1,
+    1.5,
+    0.5
+  ],
+  "baseSwitchDelay": 0.25,
+  "freeSwitchCooldown": 1,
+  "bleedTickRate": 1,
+  "reviveDuration": 8,
+  "reviveRange": 5,
+  "crawlTime": 0.75,
+  "emoteSoftCooldown": 2,
+  "emoteHardCooldown": 6,
+  "emoteThreshold": 6,
+  "throwableMaxMouseDist": 18,
+  "cookTime": 0.1,
+  "throwTime": 0.3,
+  "meleeHeight": 0.25,
+  "touchLootRadMult": 1.4,
+  "medicHealRange": 8,
+  "medicReviveRange": 6
+}

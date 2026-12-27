@@ -1,0 +1,107 @@
+{
+  "radius": 1,
+  "maxVisualRadius": 3.75,
+  "maxInteractionRad": 3.5,
+  "health": 100,
+  "reviveHealth": 24,
+  "minActiveTime": 10,
+  "boostDecay": 0.375,
+  "boostMoveSpeed": 1.85,
+  "boostHealAmounts": [
+    0.5,
+    1.25,
+    1.5,
+    1.75
+  ],
+  "boostBreakpoints": [
+    1,
+    1,
+    1.5,
+    0.5
+  ],
+  "scopeDelay": 0.25,
+  "baseSwitchDelay": 0.25,
+  "freeSwitchCooldown": 1,
+  "headshotChance": 0.15,
+  "moveSpeed": 12,
+  "waterSpeedPenalty": 3,
+  "cookSpeedPenalty": 3,
+  "frozenSpeedPenalty": 3,
+  "hasteSpeedBonus": 4.8,
+  "bleedTickRate": 1,
+  "downedMoveSpeed": 4,
+  "downedRezMoveSpeed": 2,
+  "downedDamageBuffer": 0.1,
+  "keepZoomWhileDowned": false,
+  "reviveDuration": 8,
+  "reviveRange": 5,
+  "crawlTime": 0.75,
+  "teammateSpawnRadius": 5,
+  "emoteSoftCooldown": 2,
+  "emoteHardCooldown": 6,
+  "emoteThreshold": 6,
+  "throwableMaxMouseDist": 18,
+  "cookTime": 0.1,
+  "throwTime": 0.3,
+  "meleeHeight": 0.25,
+  "touchLootRadMult": 1.4,
+  "medicHealRange": 8,
+  "medicReviveRange": 6,
+  "spectateDeadTimeout": 2,
+  "killLeaderMinKills": 3,
+  "minSpawnRad": 25,
+  "perkModeRoleSelectDuration": 20,
+  "defaultItems": {
+    "weapons": [
+      {
+        "type": "",
+        "ammo": 0
+      },
+      {
+        "type": "",
+        "ammo": 0
+      },
+      {
+        "type": "fists",
+        "ammo": 0
+      },
+      {
+        "type": "",
+        "ammo": 0
+      }
+    ],
+    "outfit": "outfitBase",
+    "backpack": "backpack00",
+    "helmet": "",
+    "chest": "",
+    "scope": "1xscope",
+    "perks": [],
+    "inventory": {
+      "9mm": 0,
+      "762mm": 0,
+      "556mm": 0,
+      "12gauge": 0,
+      "50AE": 0,
+      "308sub": 0,
+      "flare": 0,
+      "45acp": 0,
+      "frag": 0,
+      "smoke": 0,
+      "strobe": 0,
+      "mirv": 0,
+      "snowball": 0,
+      "potato": 0,
+      "tomato": 0,
+      "coconut": 0,
+      "bandage": 0,
+      "healthkit": 0,
+      "soda": 0,
+      "painkiller": 0,
+      "1xscope": 1,
+      "2xscope": 0,
+      "4xscope": 0,
+      "8xscope": 0,
+      "15xscope": 0
+    }
+  }
+}

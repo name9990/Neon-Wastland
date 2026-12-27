@@ -1,0 +1,328 @@
+{
+  "Groups": {
+    "footstep_grass": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_grass_01",
+        "footstep_grass_02"
+      ]
+    },
+    "footstep_container": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_metal_03"
+      ]
+    },
+    "footstep_warehouse": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_metal_01",
+        "footstep_metal_02"
+      ]
+    },
+    "footstep_house": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_wood_02",
+        "footstep_wood_03"
+      ]
+    },
+    "footstep_shack": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_wood_01"
+      ]
+    },
+    "footstep_sand": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_sand_01",
+        "footstep_sand_02"
+      ]
+    },
+    "footstep_water": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_water_01",
+        "footstep_water_02"
+      ]
+    },
+    "footstep_tile": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_tile_01",
+        "footstep_tile_02"
+      ]
+    },
+    "footstep_asphalt": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_asphalt_01",
+        "footstep_asphalt_02"
+      ]
+    },
+    "footstep_brick": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_brick_01"
+      ]
+    },
+    "footstep_bunker": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_metal_04",
+        "footstep_metal_05"
+      ]
+    },
+    "footstep_stone": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_stone_01"
+      ]
+    },
+    "footstep_carpet": {
+      "channel": "sfx",
+      "sounds": [
+        "footstep_carpet_01"
+      ]
+    },
+    "player_bullet_hit": {
+      "channel": "hits",
+      "sounds": [
+        "player_bullet_hit_01"
+      ]
+    },
+    "metal_punch": {
+      "channel": "hits",
+      "sounds": [
+        "metal_punch_hit_01",
+        "metal_punch_hit_02"
+      ]
+    },
+    "cloth_punch": {
+      "channel": "hits",
+      "sounds": [
+        "cloth_hit_01"
+      ]
+    },
+    "cloth_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "cloth_hit_02"
+      ]
+    },
+    "organic_hit": {
+      "channel": "hits",
+      "sounds": [
+        "organic_hit_01"
+      ]
+    },
+    "piano_hit": {
+      "channel": "hits",
+      "sounds": [
+        "piano_hit_01",
+        "piano_hit_02"
+      ]
+    },
+    "wall_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "metal_bullet_hit_01"
+      ]
+    },
+    "wall_wood_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "wood_bullet_hit_02"
+      ]
+    },
+    "wall_brick_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "brick_bullet_hit_01"
+      ]
+    },
+    "stone_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "stone_bullet_hit_01"
+      ]
+    },
+    "barrel_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "metal_bullet_hit_03"
+      ]
+    },
+    "pan_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "pan_bullet_hit_01"
+      ]
+    },
+    "silo_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "metal_bullet_hit_04"
+      ]
+    },
+    "toilet_porc_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "toilet_bullet_hit_01"
+      ]
+    },
+    "toilet_metal_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "toilet_bullet_hit_02"
+      ]
+    },
+    "glass_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "glass_bullet_hit_01"
+      ]
+    },
+    "cobalt_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "metal_bullet_hit_02"
+      ]
+    },
+    "concrete_hit": {
+      "channel": "hits",
+      "sounds": [
+        "concrete_hit_01"
+      ]
+    },
+    "wood_prop_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "wood_bullet_hit_03"
+      ]
+    },
+    "wood_crate_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "wood_bullet_hit_04"
+      ]
+    },
+    "ammo_crate_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "plastic_bullet_hit_01"
+      ]
+    },
+    "bush_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "bush_bullet_hit_01"
+      ]
+    },
+    "tree_bullet": {
+      "channel": "hits",
+      "sounds": [
+        "wood_bullet_hit_01"
+      ]
+    },
+    "player_bullet_grunt": {
+      "channel": "hits",
+      "sounds": [
+        "player_bullet_hit_02"
+      ]
+    },
+    "bullet_whiz": {
+      "channel": "sfx",
+      "sounds": [
+        "bullet_whiz_01",
+        "bullet_whiz_02",
+        "bullet_whiz_03"
+      ]
+    },
+    "frag_grass": {
+      "channel": "hits",
+      "sounds": [
+        "frag_grass_01"
+      ]
+    },
+    "frag_sand": {
+      "channel": "hits",
+      "sounds": [
+        "frag_sand_01"
+      ]
+    },
+    "frag_water": {
+      "channel": "hits",
+      "sounds": [
+        "frag_water_01"
+      ]
+    },
+    "kill_leader_assigned": {
+      "channel": "ui",
+      "sounds": [
+        "kill_leader_assigned_01",
+        "kill_leader_assigned_02"
+      ]
+    },
+    "kill_leader_dead": {
+      "channel": "ui",
+      "sounds": [
+        "kill_leader_dead_01",
+        "kill_leader_dead_02"
+      ]
+    },
+    "cluck": {
+      "channel": "sfx",
+      "sounds": [
+        "cluck_01",
+        "cluck_02"
+      ]
+    }
+  },
+  "Channels": {
+    "activePlayer": {
+      "volume": 0.5,
+      "maxRange": 48,
+      "list": "players",
+      "type": "sound"
+    },
+    "otherPlayers": {
+      "volume": 0.5,
+      "maxRange": 48,
+      "list": "players",
+      "type": "sound"
+    },
+    "hits": {
+      "volume": 0.4,
+      "maxRange": 48,
+      "list": "hits",
+      "type": "sound"
+    },
+    "sfx": {
+      "volume": 1,
+      "maxRange": 48,
+      "list": "sfx",
+      "type": "sound"
+    },
+    "ambient": {
+      "volume": 1,
+      "maxRange": 1,
+      "list": "ambient",
+      "type": "sound"
+    },
+    "ui": {
+      "volume": 0.75,
+      "maxRange": 48,
+      "list": "ui",
+      "type": "sound"
+    },
+    "music": {
+      "volume": 1,
+      "maxRange": 1,
+      "list": "music",
+      "type": "music"
+    }
+  },
+  "Reverb": {}
+}

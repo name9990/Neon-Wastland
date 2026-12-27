@@ -1,0 +1,1176 @@
+{
+  "guns:mp5": {
+    "name": "MP5",
+    "sounds": {
+      "shoot": "mp5_01",
+      "reload": "mp5_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "mp5_switch_01"
+    }
+  },
+  "guns:mac10": {
+    "name": "MAC-10",
+    "sounds": {
+      "shoot": "mac10_01",
+      "reload": "mac10_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "mac10_switch_01"
+    }
+  },
+  "guns:ump9": {
+    "name": "UMP9",
+    "sounds": {
+      "shoot": "ump9_01",
+      "reload": "ump9_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "ump9_switch_01"
+    }
+  },
+  "guns:vector": {
+    "name": "Vector",
+    "sounds": {
+      "shoot": "vector_01",
+      "reload": "vector_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "vector_switch_01"
+    }
+  },
+  "guns:vector45": {
+    "name": "Vector",
+    "sounds": {
+      "shoot": "vector_02",
+      "reload": "vector_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "vector_switch_01"
+    }
+  },
+  "guns:scorpion": {
+    "name": "CZ-3A1",
+    "sounds": {
+      "shoot": "scorpion_01",
+      "reload": "scorpion_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "scorpion_switch_01",
+      "fallOff": 3
+    }
+  },
+  "guns:vss": {
+    "name": "VSS",
+    "sounds": {
+      "shoot": "vss_01",
+      "reload": "vss_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "vss_switch_01",
+      "fallOff": 3
+    }
+  },
+  "guns:famas": {
+    "name": "FAMAS",
+    "sounds": {
+      "shoot": "famas_01",
+      "reload": "famas_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "famas_switch_01"
+    }
+  },
+  "guns:hk416": {
+    "name": "M416",
+    "sounds": {
+      "shoot": "hk416_01",
+      "reload": "hk416_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "hk416_switch_01"
+    }
+  },
+  "guns:m4a1": {
+    "name": "M4A1-S",
+    "sounds": {
+      "shoot": "m4a1_01",
+      "reload": "m4a1_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m4a1_switch_01",
+      "fallOff": 3
+    }
+  },
+  "guns:mk12": {
+    "name": "Mk 12 SPR",
+    "sounds": {
+      "shoot": "mk12_01",
+      "reload": "mk12_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "mk12_switch_01"
+    }
+  },
+  "guns:l86": {
+    "name": "L86A2",
+    "sounds": {
+      "shoot": "l86_01",
+      "reload": "l86_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "l86_switch_01"
+    }
+  },
+  "guns:m249": {
+    "name": "M249",
+    "sounds": {
+      "shoot": "m249_01",
+      "reload": "m249_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "m249_switch_01"
+    }
+  },
+  "guns:qbb97": {
+    "name": "QBB-97",
+    "sounds": {
+      "shoot": "qbb97_01",
+      "reload": "qbb97_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "qbb97_switch_01"
+    }
+  },
+  "guns:scout_elite": {
+    "name": "Scout Elite",
+    "sounds": {
+      "shoot": "scout_01",
+      "reload": "scout_reload_01",
+      "cycle": "scout_cycle_01",
+      "pull": "scout_pull_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "scout_cycle_01"
+    }
+  },
+  "guns:ak47": {
+    "name": "AK-47",
+    "sounds": {
+      "shoot": "ak47_01",
+      "reload": "ak47_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "ak47_switch_01"
+    }
+  },
+  "guns:scar": {
+    "name": "SCAR-H",
+    "sounds": {
+      "shoot": "scar_01",
+      "reload": "scar_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "scar_switch_01"
+    }
+  },
+  "guns:scarssr": {
+    "name": "SCAR-SSR",
+    "sounds": {
+      "shoot": "scarssr_01",
+      "reload": "scar_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "scar_switch_01",
+      "fallOff": 3
+    }
+  },
+  "guns:an94": {
+    "name": "AN-94",
+    "sounds": {
+      "shoot": "an94_01",
+      "reload": "an94_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "an94_switch_01"
+    }
+  },
+  "guns:groza": {
+    "name": "Groza",
+    "sounds": {
+      "shoot": "groza_01",
+      "reload": "groza_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "groza_switch_01"
+    }
+  },
+  "guns:grozas": {
+    "name": "Groza-S",
+    "sounds": {
+      "shoot": "grozas_01",
+      "reload": "groza_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "groza_switch_01",
+      "fallOff": 3
+    }
+  },
+  "guns:dp28": {
+    "name": "DP-28",
+    "sounds": {
+      "shoot": "dp28_01",
+      "reload": "dp28_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "dp28_switch_01"
+    }
+  },
+  "guns:bar": {
+    "name": "BAR M1918",
+    "sounds": {
+      "shoot": "bar_01",
+      "reload": "bar_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "bar_switch_01"
+    }
+  },
+  "guns:pkp": {
+    "name": "PKP Pecheneg",
+    "sounds": {
+      "shoot": "pkp_01",
+      "reload": "pkp_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "pkp_switch_01"
+    }
+  },
+  "guns:pkm": {
+    "name": "PKM",
+    "sounds": {
+      "shoot": "pkm_01",
+      "reload": "pkm_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "pkm_switch_01"
+    }
+  },
+  "guns:model94": {
+    "name": "Model 94",
+    "sounds": {
+      "shoot": "model94_01",
+      "reload": "model94_reload_01",
+      "cycle": "model94_cycle_01",
+      "pull": "model94_cycle_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "model94_cycle_01"
+    }
+  },
+  "guns:mkg45": {
+    "name": "Mk45G",
+    "sounds": {
+      "shoot": "mkg45_01",
+      "reload": "mkg45_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "mkg45_switch_01"
+    }
+  },
+  "guns:blr": {
+    "name": "BLR 81",
+    "sounds": {
+      "shoot": "blr_01",
+      "reload": "blr_reload_01",
+      "cycle": "blr_cycle_01",
+      "pull": "blr_cycle_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "blr_cycle_01"
+    }
+  },
+  "guns:mosin": {
+    "name": "Mosin-Nagant",
+    "sounds": {
+      "shoot": "mosin_01",
+      "reload": "mosin_reload_01",
+      "reloadAlt": "mosin_reload_02",
+      "cycle": "mosin_cycle_01",
+      "pull": "mosin_pull_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "mosin_cycle_01"
+    }
+  },
+  "guns:sv98": {
+    "name": "SV-98",
+    "sounds": {
+      "shoot": "sv98_01",
+      "reload": "sv98_reload_01",
+      "cycle": "sv98_cycle_01",
+      "pull": "sv98_pull_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "sv98_cycle_01"
+    }
+  },
+  "guns:awc": {
+    "name": "AWM-S",
+    "sounds": {
+      "shoot": "awc_01",
+      "reload": "awc_reload_01",
+      "cycle": "awc_cycle_01",
+      "pull": "awc_pull_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "awc_cycle_01",
+      "fallOff": 3
+    }
+  },
+  "guns:m39": {
+    "name": "M39 EMR",
+    "sounds": {
+      "shoot": "m39_01",
+      "reload": "m39_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "m39_switch_01"
+    }
+  },
+  "guns:svd": {
+    "name": "SVD-63",
+    "sounds": {
+      "shoot": "svd_01",
+      "reload": "svd_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "svd_switch_01"
+    }
+  },
+  "guns:garand": {
+    "name": "M1 Garand",
+    "sounds": {
+      "shoot": "garand_01",
+      "shootLast": "garand_02",
+      "reload": "garand_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "garand_switch_01"
+    }
+  },
+  "guns:m870": {
+    "name": "M870",
+    "sounds": {
+      "shoot": "m870_01",
+      "reload": "m870_reload_01",
+      "cycle": "m870_cycle_01",
+      "pull": "m870_pull_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m870_cycle_01"
+    }
+  },
+  "guns:hawk12g": {
+    "name": "Hawk 12G",
+    "sounds": {
+      "shoot": "hawk12g_01",
+      "reload": "hawk12g_reload_01",
+      "cycle": "hawk12g_cycle_01",
+      "pull": "hawk12g_pull_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "hawk12g_cycle_01"
+    }
+  },
+  "guns:m1100": {
+    "name": "M1100",
+    "sounds": {
+      "shoot": "m1100_01",
+      "reload": "m1100_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m1100_deploy_01"
+    }
+  },
+  "guns:mp220": {
+    "name": "MP220",
+    "sounds": {
+      "shoot": "mp220_01",
+      "reload": "mp220_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "mp220_deploy_01"
+    }
+  },
+  "guns:saiga": {
+    "name": "Saiga-12",
+    "sounds": {
+      "shoot": "saiga_01",
+      "reload": "saiga_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "saiga_switch_01"
+    }
+  },
+  "guns:spas12": {
+    "name": "SPAS-12",
+    "sounds": {
+      "shoot": "spas12_01",
+      "reload": "spas12_reload_01",
+      "cycle": "spas12_cycle_01",
+      "pull": "spas12_pull_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "spas12_cycle_01"
+    }
+  },
+  "guns:m1014": {
+    "name": "M1014",
+    "sounds": {
+      "shoot": "m1014_01",
+      "reload": "m1014_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m1014_deploy_01"
+    }
+  },
+  "guns:usas": {
+    "name": "USAS-12",
+    "sounds": {
+      "shoot": "usas_01",
+      "reload": "usas_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_02",
+      "deploy": "usas_switch_01"
+    }
+  },
+  "guns:m9": {
+    "name": "M9",
+    "sounds": {
+      "shoot": "m9_01",
+      "reload": "m9_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m9_switch_01"
+    }
+  },
+  "guns:m9_dual": {
+    "name": "Dual M9",
+    "sounds": {
+      "shoot": "m9_01",
+      "reload": "m9_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m9_switch_01"
+    }
+  },
+  "guns:m9_cursed": {
+    "name": "M9 Cursed",
+    "sounds": {
+      "shoot": "m9_01",
+      "reload": "m9_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m9_switch_01"
+    }
+  },
+  "guns:m93r": {
+    "name": "M93R",
+    "sounds": {
+      "shoot": "m93r_01",
+      "reload": "m93r_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m93r_switch_01"
+    }
+  },
+  "guns:m93r_dual": {
+    "name": "Dual M93R",
+    "sounds": {
+      "shoot": "m93r_01",
+      "reload": "m93r_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m93r_switch_01"
+    }
+  },
+  "guns:glock": {
+    "name": "G18C",
+    "sounds": {
+      "shoot": "glock_01",
+      "reload": "glock_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "glock_switch_01"
+    }
+  },
+  "guns:glock_dual": {
+    "name": "Dual G18C",
+    "sounds": {
+      "shoot": "glock_01",
+      "reload": "glock_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "glock_switch_01"
+    }
+  },
+  "guns:p30l": {
+    "name": "P30L",
+    "sounds": {
+      "shoot": "p30l_01",
+      "reload": "p30l_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "p30l_switch_01"
+    }
+  },
+  "guns:p30l_dual": {
+    "name": "Dual P30L",
+    "sounds": {
+      "shoot": "p30l_01",
+      "reload": "p30l_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "p30l_switch_01"
+    }
+  },
+  "guns:ot38": {
+    "name": "OT-38",
+    "sounds": {
+      "shoot": "ot38_01",
+      "reload": "ot38_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "ot38_switch_01"
+    }
+  },
+  "guns:ot38_dual": {
+    "name": "Dual OT-38",
+    "sounds": {
+      "shoot": "ot38_01",
+      "reload": "ot38_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "ot38_switch_01"
+    }
+  },
+  "guns:ots38": {
+    "name": "OTs-38",
+    "sounds": {
+      "shoot": "ots38_01",
+      "reload": "ot38_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "ot38_switch_01",
+      "fallOff": 3
+    }
+  },
+  "guns:ots38_dual": {
+    "name": "Dual OTs-38",
+    "sounds": {
+      "shoot": "ots38_01",
+      "reload": "ot38_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "ot38_switch_01",
+      "fallOff": 3
+    }
+  },
+  "guns:colt45": {
+    "name": "Peacemaker",
+    "sounds": {
+      "shoot": "colt45_01",
+      "reload": "colt45_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "colt45_switch_01"
+    }
+  },
+  "guns:colt45_dual": {
+    "name": "Dual Peacemaker",
+    "sounds": {
+      "shoot": "colt45_01",
+      "reload": "colt45_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "colt45_switch_01"
+    }
+  },
+  "guns:m1911": {
+    "name": "M1911",
+    "sounds": {
+      "shoot": "m1911_01",
+      "reload": "m1911_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m1911_switch_01"
+    }
+  },
+  "guns:m1911_dual": {
+    "name": "Dual M1911",
+    "sounds": {
+      "shoot": "m1911_01",
+      "reload": "m1911_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m1911_switch_01"
+    }
+  },
+  "guns:m1a1": {
+    "name": "M1A1",
+    "sounds": {
+      "shoot": "m1a1_01",
+      "reload": "m1a1_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "m1a1_switch_01"
+    }
+  },
+  "guns:deagle": {
+    "name": "DEagle 50",
+    "sounds": {
+      "shoot": "deagle_01",
+      "reload": "deagle_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "deagle_switch_01"
+    }
+  },
+  "guns:deagle_dual": {
+    "name": "Dual DEagle 50",
+    "sounds": {
+      "shoot": "deagle_01",
+      "reload": "deagle_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "deagle_switch_01"
+    }
+  },
+  "guns:flare_gun": {
+    "name": "Flare Gun",
+    "sounds": {
+      "shoot": "flare_gun_01",
+      "reload": "flare_gun_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "gun_switch_01"
+    }
+  },
+  "guns:flare_gun_dual": {
+    "name": "Dual Flare Gun",
+    "sounds": {
+      "shoot": "flare_gun_01",
+      "reload": "flare_gun_reload_02",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "gun_switch_01"
+    }
+  },
+  "guns:potato_cannon": {
+    "name": "Potato Cannon",
+    "sounds": {
+      "shoot": "potato_cannon_01",
+      "reload": "potato_cannon_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "potato_cannon_switch_01"
+    }
+  },
+  "guns:potato_smg": {
+    "name": "Spud Gun",
+    "sounds": {
+      "shoot": "potato_smg_01",
+      "reload": "potato_smg_reload_01",
+      "pickup": "gun_pickup_01",
+      "empty": "empty_fire_01",
+      "deploy": "potato_smg_switch_01"
+    }
+  },
+  "guns:bugle": {
+    "name": "Bugle",
+    "sounds": {
+      "shoot": "bugle_01",
+      "shootTeam": {
+        "1": "bugle_01",
+        "2": "bugle_02"
+      },
+      "shootAlt": "bugle_03",
+      "reload": "",
+      "pickup": "stow_weapon_01",
+      "empty": "empty_fire_01",
+      "deploy": "stow_weapon_01"
+    }
+  },
+  "melee:fists": {
+    "name": "Fists",
+    "sounds": {
+      "swing": "punch_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "punch_hit_01"
+    }
+  },
+  "melee:knuckles": {
+    "name": "Knuckles",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "punch_swing_01",
+      "deploy": "knuckles_deploy_01",
+      "playerHit": "punch_hit_01"
+    }
+  },
+  "melee:karambit": {
+    "name": "Karambit",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "knife_deploy_01",
+      "playerHit": "knife_hit_01"
+    }
+  },
+  "melee:bayonet": {
+    "name": "Bayonet",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "knife_deploy_01",
+      "playerHit": "knife_hit_01"
+    }
+  },
+  "melee:huntsman": {
+    "name": "Huntsman",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "knife_deploy_01",
+      "playerHit": "knife_hit_01"
+    }
+  },
+  "melee:bowie": {
+    "name": "Bowie",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "knife_deploy_01",
+      "playerHit": "knife_hit_01"
+    }
+  },
+  "melee:machete": {
+    "name": "Machete",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "knife_deploy_01",
+      "playerHit": "knife_hit_01"
+    }
+  },
+  "melee:saw": {
+    "name": "Saw",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "knife_deploy_01",
+      "playerHit": "knife_hit_01",
+      "playerHit2": "saw_hit_01"
+    }
+  },
+  "melee:woodaxe": {
+    "name": "Wood Axe",
+    "sounds": {
+      "pickup": "heavy_pickup_01",
+      "swing": "heavy_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "axe_hit_01"
+    }
+  },
+  "melee:fireaxe": {
+    "name": "Fire Axe",
+    "sounds": {
+      "pickup": "heavy_pickup_01",
+      "swing": "heavy_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "axe_hit_01"
+    }
+  },
+  "melee:icePick": {
+    "name": "Ice Pick",
+    "sounds": {
+      "pickup": "heavy_pickup_01",
+      "swing": "heavy_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "axe_hit_01"
+    }
+  },
+  "melee:katana": {
+    "name": "Katana",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "medium_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "knife_hit_01"
+    }
+  },
+  "melee:naginata": {
+    "name": "Naginata",
+    "sounds": {
+      "pickup": "heavy_pickup_01",
+      "swing": "heavy_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "axe_hit_01"
+    }
+  },
+  "melee:stonehammer": {
+    "name": "Stone Hammer",
+    "sounds": {
+      "pickup": "heavy_pickup_01",
+      "swing": "heavy_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "hammer_hit_01"
+    }
+  },
+  "melee:hook": {
+    "name": "Hook",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "hook_hit_01"
+    }
+  },
+  "melee:pan": {
+    "name": "Pan",
+    "sounds": {
+      "pickup": "pan_pickup_01",
+      "swing": "heavy_swing_01",
+      "deploy": "pan_pickup_01",
+      "playerHit": "pan_hit_01",
+      "bullet": "pan_bullet"
+    }
+  },
+  "melee:spade": {
+    "name": "Spade",
+    "sounds": {
+      "pickup": "heavy_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "stow_weapon_01",
+      "playerHit": "spade_hit_01"
+    }
+  },
+  "melee:crowbar": {
+    "name": "Crowbar",
+    "sounds": {
+      "pickup": "frag_pickup_01",
+      "swing": "knife_swing_01",
+      "deploy": "frag_pickup_01",
+      "playerHit": "crowbar_hit_01"
+    }
+  },
+  "gear:9mm": {
+    "name": "9mm",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:762mm": {
+    "name": "7.62mm",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:556mm": {
+    "name": "5.56mm",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:12gauge": {
+    "name": "12 gauge",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:50AE": {
+    "name": ".50 AE",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:308sub": {
+    "name": ".308 Subsonic",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:flare": {
+    "name": "Flare",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:45acp": {
+    "name": ".45 ACP",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:potato_ammo": {
+    "name": "Potato Ammo",
+    "sounds": {
+      "pickup": "ammo_pickup_01"
+    }
+  },
+  "gear:bandage": {
+    "name": "Bandage",
+    "sounds": {
+      "pickup": "bandage_pickup_01",
+      "use": "bandage_use_01"
+    }
+  },
+  "gear:healthkit": {
+    "name": "Med Kit",
+    "sounds": {
+      "pickup": "healthkit_pickup_01",
+      "use": "healthkit_use_01"
+    }
+  },
+  "gear:soda": {
+    "name": "Soda",
+    "sounds": {
+      "pickup": "soda_pickup_01",
+      "use": "soda_use_01"
+    }
+  },
+  "gear:painkiller": {
+    "name": "Pills",
+    "sounds": {
+      "pickup": "pills_pickup_01",
+      "use": "pills_use_01"
+    }
+  },
+  "gear:flask": {
+    "name": "Flask",
+    "sounds": {
+      "pickup": "soda_pickup_01",
+      "use": "soda_use_01"
+    }
+  },
+  "gear:backpack00": {
+    "name": "Pouch",
+    "sounds": {
+      "pickup": "pack_pickup_01"
+    }
+  },
+  "gear:backpack01": {
+    "name": "Small Pack",
+    "sounds": {
+      "pickup": "pack_pickup_01"
+    }
+  },
+  "gear:backpack02": {
+    "name": "Regular Pack",
+    "sounds": {
+      "pickup": "pack_pickup_01"
+    }
+  },
+  "gear:backpack03": {
+    "name": "Military Pack",
+    "sounds": {
+      "pickup": "pack_pickup_01"
+    }
+  },
+  "gear:helmet01": {
+    "name": "Level 1 Helmet",
+    "sounds": {
+      "pickup": "helmet_pickup_01"
+    }
+  },
+  "gear:helmet02": {
+    "name": "Level 2 Helmet",
+    "sounds": {
+      "pickup": "helmet_pickup_01"
+    }
+  },
+  "gear:helmet03": {
+    "name": "Level 3 Helmet",
+    "sounds": {
+      "pickup": "helmet_pickup_01"
+    }
+  },
+  "gear:helmet04": {
+    "name": "Level 4 Helmet",
+    "sounds": {
+      "pickup": "helmet_pickup_01"
+    }
+  },
+  "gear:chest01": {
+    "name": "Level 1 Vest",
+    "sounds": {
+      "pickup": "chest_pickup_01"
+    }
+  },
+  "gear:chest02": {
+    "name": "Level 2 Vest",
+    "sounds": {
+      "pickup": "chest_pickup_01"
+    }
+  },
+  "gear:chest03": {
+    "name": "Level 3 Vest",
+    "sounds": {
+      "pickup": "chest_pickup_01"
+    }
+  },
+  "gear:chest04": {
+    "name": "Level 4 Vest",
+    "sounds": {
+      "pickup": "chest_pickup_01"
+    }
+  },
+  "gear:1xscope": {
+    "name": "1x Scope",
+    "sounds": {
+      "pickup": "scope_pickup_01"
+    }
+  },
+  "gear:2xscope": {
+    "name": "2x Scope",
+    "sounds": {
+      "pickup": "scope_pickup_01"
+    }
+  },
+  "gear:4xscope": {
+    "name": "4x Scope",
+    "sounds": {
+      "pickup": "scope_pickup_01"
+    }
+  },
+  "gear:8xscope": {
+    "name": "8x Scope",
+    "sounds": {
+      "pickup": "scope_pickup_01"
+    }
+  },
+  "gear:15xscope": {
+    "name": "15x Scope",
+    "sounds": {
+      "pickup": "scope_pickup_01"
+    }
+  },
+  "throwables:frag": {
+    "name": "Frag Grenade",
+    "sounds": {
+      "pullPin": "frag_pin_01",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:mirv": {
+    "name": "MIRV Grenade",
+    "sounds": {
+      "pullPin": "frag_pin_01",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:mirv_mini": {
+    "name": "MIRV Grenade",
+    "sounds": {
+      "pullPin": "frag_pin_01",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:martyr_nade": {
+    "name": "Martyrdom",
+    "sounds": {
+      "pullPin": "frag_pin_01",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:smoke": {
+    "name": "Smoke Grenade",
+    "sounds": {
+      "pullPin": "frag_pin_01",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:strobe": {
+    "name": "IR Strobe",
+    "sounds": {
+      "pullPin": "strobe_click_01",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:snowball": {
+    "name": "Snowball",
+    "sounds": {
+      "pullPin": "",
+      "throwing": "frag_throw_01",
+      "pickup": "snowball_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:snowball_heavy": {
+    "name": "Snowball",
+    "sounds": {
+      "pullPin": "",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:potato": {
+    "name": "Potato",
+    "sounds": {
+      "pullPin": "",
+      "throwing": "frag_throw_01",
+      "pickup": "potato_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:potato_heavy": {
+    "name": "Potato",
+    "sounds": {
+      "pullPin": "",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:potato_cannonball": {
+    "name": "Potato Cannon",
+    "sounds": {
+      "pullPin": "",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:potato_smgshot": {
+    "name": "Spud Gun",
+    "sounds": {
+      "pullPin": "",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  },
+  "throwables:bomb_iron": {
+    "name": "Iron Bomb",
+    "sounds": {
+      "pullPin": "frag_pin_01",
+      "throwing": "frag_throw_01",
+      "pickup": "frag_pickup_01",
+      "deploy": "frag_deploy_01"
+    }
+  }
+}

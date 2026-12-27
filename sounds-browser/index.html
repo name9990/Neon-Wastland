@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>surviv.io — Sound Browser</title>
+<style>
+  :root {
+    --bg: #14161c; --panel: #1d2029; --panel2: #262a36; --text: #e8eaf0;
+    --muted: #8b91a3; --accent: #38e8b0; --accent2: #f5c04e; --danger: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    padding: 18px 22px 12px; background: linear-gradient(180deg, #1b1e27, #14161c);
+    border-bottom: 1px solid #2c3040; position: sticky; top: 0; z-index: 5;
+  }
+  h1 { margin: 0 0 4px; font-size: 19px; letter-spacing: .4px; }
+  h1 .accent { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 12.5px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  input[type=search] {
+    flex: 1 1 220px; padding: 8px 12px; border-radius: 8px; border: 1px solid #343a4c;
+    background: var(--panel); color: var(--text); outline: none; font-size: 14px;
+  }
+  input[type=search]:focus { border-color: var(--accent); }
+  .chip {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid #343a4c; background: var(--panel);
+    color: var(--muted); cursor: pointer; font-size: 12.5px; user-select: none;
+  }
+  .chip.active { background: var(--accent); color: #0c2b22; border-color: var(--accent); font-weight: 600; }
+  .vol { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+  main { padding: 14px 22px 60px; max-width: 1080px; margin: 0 auto; }
+  .group-title {
+    margin: 22px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--accent2); border-bottom: 1px solid #2c3040; padding-bottom: 6px;
+  }
+  .row {
+    display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px;
+    background: var(--panel); margin: 5px 0; cursor: pointer; border: 1px solid transparent;
+  }
+  .row:hover { background: var(--panel2); }
+  .row.playing { border-color: var(--accent); background: #1e2c2a; }
+  .play {
+    width: 34px; height: 34px; border-radius: 50%; border: none; flex: none;
+    background: var(--accent); color: #0c2b22; font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .row.playing .play { background: var(--accent2); }
+  .name { font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .path { color: var(--muted); font-size: 12px; margin-left: auto; font-family: ui-monospace, Menlo, monospace; }
+  .dl {
+    flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid #343a4c;
+    background: var(--panel2); color: var(--muted); text-decoration: none; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dl:hover { color: var(--accent); border-color: var(--accent); }
+  .badge {
+    font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: #2c3040;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .6px; flex: none;
+  }
+  .eq { display: none; gap: 2px; align-items: flex-end; height: 14px; flex: none; }
+  .row.playing .eq { display: flex; }
+  .eq span { width: 3px; background: var(--accent); animation: bounce .8s infinite ease-in-out; }
+  .eq span:nth-child(2) { animation-delay: .15s; }
+  .eq span:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%,100% { height: 4px } 50% { height: 14px } }
+  .now {
+    position: fixed; bottom: 0; left: 0; right: 0; padding: 10px 22px;
+    background: #1b1e27ee; border-top: 1px solid #2c3040; backdrop-filter: blur(6px);
+    display: none; align-items: center; gap: 12px; z-index: 9;
+  }
+  .now.visible { display: flex; }
+  .now .name { color: var(--accent); }
+  .stop { margin-left: auto; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--danger);
+    background: transparent; color: var(--danger); cursor: pointer; }
+  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>surviv.io <span class="accent">Sound Browser</span></h1>
+  <div class="sub" id="stats">загрузка манифеста…</div>
+  <div class="controls">
+    <input type="search" id="search" placeholder="Поиск по имени (mp5, footstep, explosion…)">
+    <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <label class="vol">громкость <input type="range" id="volume" min="0" max="1" step="0.05" value="0.7"></label>
+    <a class="dl" style="width:auto;padding:6px 12px;font-size:12.5px;font-family:inherit" href="/surviv-sound-browser.zip" download title="Скачать весь сайт со всеми звуками">&#8681; Скачать сайт (ZIP)</a>
+  </div>
+</header>
+<main id="list"></main>
+<div class="now" id="now">
+  <div class="eq"><span></span><span></span><span></span></div>
+  <span class="name" id="nowName"></span>
+  <span class="path" id="nowPath"></span>
+  <a class="dl" id="nowDl" download title="Скачать mp3">⬇</a>
+  <button class="stop" id="stopBtn">■ Стоп</button>
+</div>
+
+<script>
+const GROUP_ORDER = ["players", "hits", "sfx", "ui", "ambient", "music"];
+const GROUP_LABEL = {
+  players: "Оружие и игроки (players)",
+  hits: "Попадания (hits)",
+  sfx: "Эффекты и шаги (sfx)",
+  ui: "Интерфейс и лут (ui)",
+  ambient: "Амбиент (ambient)",
+  music: "Музыка (music)",
+};
+let manifest = {}, activeGroup = "all", audio = null, currentRow = null;
+
+const $ = (id) => document.getElementById(id);
+
+async function init() {
+  manifest = await (await fetch("/data/sounds_manifest.json")).json();
+  const groups = ["all", ...GROUP_ORDER.filter((g) => Object.values(manifest).some((s) => s.group === g))];
+  for (const g of groups) {
+    const chip = document.createElement("div");
+    chip.className = "chip" + (g === "all" ? " active" : "");
+    chip.textContent = g === "all" ? "все" : g;
+    chip.onclick = () => {
+      activeGroup = g;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      render();
+    };
+    $("chips").appendChild(chip);
+  }
+  $("stats").textContent = `${Object.keys(manifest).length} звуков · файлы в /sounds/ · клик — воспроизведение`;
+  $("volume").oninput = (e) => { if (audio) audio.volume = +e.target.value; };
+  $("search").oninput = render;
+  $("stopBtn").onclick = stop;
+  render();
+}
+
+function stop() {
+  if (audio) { audio.pause(); audio = null; }
+  if (currentRow) { currentRow.classList.remove("playing"); currentRow = null; }
+  $("now").classList.remove("visible");
+}
+
+function play(name, def, row) {
+  if (currentRow === row) { stop(); return; }
+  stop();
+  // manifest keeps the original game paths (audio/...); files live in sounds/
+  const src = "/" + def.path.replace(/^audio\//, "sounds/");
+  audio = new Audio(src);
+  audio.volume = +$("volume").value;
+  audio.onerror = () => {
+    $("nowName").textContent = name + " — ошибка загрузки " + src;
+    $("nowName").style.color = "var(--danger)";
+  };
+  const p = audio.play();
+  if (p) p.catch((err) => {
+    $("nowName").textContent = name + " — не воспроизвёлось: " + err.message;
+    $("nowName").style.color = "var(--danger)";
+  });
+  row.classList.add("playing");
+  currentRow = row;
+  $("nowName").style.color = "";
+  $("nowName").textContent = name;
+  $("nowPath").textContent = src;
+  $("nowDl").href = src;
+  $("now").classList.add("visible");
+  audio.onended = stop;
+}
+
+function render() {
+  const q = $("search").value.trim().toLowerCase();
+  const list = $("list");
+  list.innerHTML = "";
+  let shown = 0;
+  for (const group of GROUP_ORDER) {
+    if (activeGroup !== "all" && activeGroup !== group) continue;
+    const entries = Object.entries(manifest)
+      .filter(([n, d]) => d.group === group && (!q || n.includes(q) || d.path.includes(q)))
+      .sort(([a], [b]) => a.localeCompare(b));
+    if (!entries.length) continue;
+    const title = document.createElement("div");
+    title.className = "group-title";
+    title.textContent = `${GROUP_LABEL[group] ?? group} · ${entries.length}`;
+    list.appendChild(title);
+    for (const [name, def] of entries) {
+      const row = document.createElement("div");
+      row.className = "row";
+      const src = "/" + def.path.replace(/^audio\//, "sounds/");
+      row.innerHTML = `
+        <button class="play">▶</button>
+        <div class="eq"><span></span><span></span><span></span></div>
+        <span class="name">${name}</span>
+        <span class="badge">vol ${def.volume}</span>
+        ${def.maxInstances ? `<span class="badge">max ${def.maxInstances}</span>` : ""}
+        <span class="path">${def.path}</span>
+        <a class="dl" href="${src}" download title="Скачать mp3">⬇</a>`;
+      row.onclick = () => play(name, def, row);
+      row.querySelector(".dl").onclick = (e) => e.stopPropagation();
+      list.appendChild(row);
+      shown++;
+    }
+  }
+  if (!shown) list.innerHTML = `<div class="empty">Ничего не найдено</div>`;
+}
+
+init();
+</script>
+</body>
+</html>
